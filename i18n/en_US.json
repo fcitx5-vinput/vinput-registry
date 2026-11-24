@@ -20,7 +20,7 @@
   "provider.doubaoime.streaming.title": "Doubao IME (Streaming)",
   "provider.doubaoime.streaming.description": "Use the unofficial Doubao IME realtime ASR protocol for streaming cloud ASR.",
   "trigger.vinput.web_remote.title": "Web Remote",
-  "trigger.vinput.web_remote.description": "Local network mobile web input trigger for typing or speech input.",
+  "trigger.vinput.web_remote.description": "Local network mobile web input trigger for typing, speech input, and virtual control keys.",
   "provider.openai-compatible.batch.title": "OpenAI-Compatible (Batch)",
   "provider.openai-compatible.batch.description": "Use an OpenAI-compatible /v1/audio/transcriptions endpoint for cloud ASR.",
   "provider.openai-compatible.streaming.title": "OpenAI-Compatible (Streaming)",
