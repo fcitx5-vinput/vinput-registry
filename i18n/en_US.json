@@ -19,8 +19,6 @@
   "provider.doubao.streaming.description": "Use the official Volcengine OpenSpeech bigmodel streaming ASR API for streaming cloud ASR.",
   "provider.doubaoime.streaming.title": "Doubao IME (Streaming)",
   "provider.doubaoime.streaming.description": "Use the unofficial Doubao IME realtime ASR protocol for streaming cloud ASR.",
-  "provider.wetype.streaming.title": "WeChat Input Method (Streaming)",
-  "provider.wetype.streaming.description": "Streaming cloud ASR via the unofficial WeType IME protocol. For everyday dictation, try the Original scene first; a separate LLM cleanup step is often unnecessary.",
   "trigger.vinput.web_remote.title": "Web Remote",
   "trigger.vinput.web_remote.description": "Local network mobile web input trigger for typing, speech input, and virtual control keys.",
   "trigger.vinput.mouse_button.title": "Mouse Button",

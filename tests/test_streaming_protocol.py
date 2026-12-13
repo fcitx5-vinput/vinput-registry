@@ -28,7 +28,6 @@ STREAMING_PROVIDERS = [
     "resources/providers/openai-compatible/streaming/entry.py",
     "resources/providers/soniox/streaming/entry.py",
     "resources/providers/vllm/streaming/entry.py",
-    "resources/providers/wetype/streaming/entry.py",
     "resources/providers/xfyun/streaming/entry.py",
     "resources/providers/xfyun/iat/streaming/entry.py",
 ]

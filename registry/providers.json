@@ -339,22 +339,6 @@
       "vinput_version": ">= 2.0.0"
     },
     {
-      "id": "provider.wetype.streaming",
-      "short_id": "wetype-stream",
-      "stream": true,
-      "command": "python3",
-      "script_urls": [
-        "https://raw.githubusercontent.com/fcitx5-vinput/vinput-registry/main/resources/providers/wetype/streaming/entry.py",
-        "https://gh-proxy.com/https://raw.githubusercontent.com/fcitx5-vinput/vinput-registry/main/resources/providers/wetype/streaming/entry.py",
-        "https://ghfast.top/https://raw.githubusercontent.com/fcitx5-vinput/vinput-registry/main/resources/providers/wetype/streaming/entry.py"
-      ],
-      "readme_url": "https://github.com/fcitx5-vinput/vinput-registry/blob/main/resources/providers/wetype/streaming/README.md",
-      "envs": [],
-      "version": "2.0.2",
-      "sha256": "55bc8e882ac2b9053cc428573f1576c3e1108d4ab76d6bf6e80036dc69f43d5c",
-      "vinput_version": ">= 2.0.0"
-    },
-    {
       "id": "provider.openai-compatible.batch",
       "short_id": "oai-batch",
       "stream": false,
