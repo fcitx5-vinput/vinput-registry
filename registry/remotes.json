@@ -18,7 +18,7 @@
       "layout_sha256": "065d48398541b2d3a60094658691a43c8de874eede716e9612cef368d76569a1",
       "readme_url": "https://github.com/vinput-universe/vinput-registry/blob/main/resources/remotes/generic/atvv/README.md",
       "version": "1.0.0",
-      "vinput_remote_version": ">= 0.1.0"
+      "vremote_version": ">= 0.1.0"
     },
     {
       "id": "remote.xiaomi.rc001_ms",
@@ -37,7 +37,7 @@
       "layout_sha256": "435ac31eecb09d6fd2c142b5a433e891d972cede77df39ffe9e7c25cc99e1292",
       "readme_url": "https://github.com/vinput-universe/vinput-registry/blob/main/resources/remotes/xiaomi/rc001_ms/README.md",
       "version": "1.0.0",
-      "vinput_remote_version": ">= 0.1.0"
+      "vremote_version": ">= 0.1.0"
     }
   ]
 }

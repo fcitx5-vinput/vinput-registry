@@ -348,9 +348,9 @@ def validate_remotes() -> tuple[list[str], set[str], list[tuple[str, str]]]:
         if not re.match(r"^\d+\.\d+\.\d+$", version):
             errors.append(f"[{item_id}] Invalid version format '{version}'")
 
-        remote_ver = item.get("vinput_remote_version", "")
+        remote_ver = item.get("vremote_version", "")
         if not re.match(r"^(>=|<=|>|<|=)?\s*\d+\.\d+\.\d+(\s*,\s*(>=|<=|>|<|=)?\s*\d+\.\d+\.\d+)?$", remote_ver):
-            errors.append(f"[{item_id}] Invalid vinput_remote_version '{remote_ver}'")
+            errors.append(f"[{item_id}] Invalid vremote_version '{remote_ver}'")
 
         if profile_path.is_file():
             try:
