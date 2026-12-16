@@ -1,0 +1,72 @@
+schema_version = 3
+
+[meta]
+id = "remote.generic.atvv"
+vendor = "generic"
+model = "atvv"
+
+[match]
+bus = "bluetooth"
+bustype = "0005"
+service_uuid = "ab5e0001-5a21-4f05-bc7d-af01f617b664"
+
+[audio]
+transport = { kind = "atvv", tx_uuid = "ab5e0002-5a21-4f05-bc7d-af01f617b664", rx_uuid = "ab5e0003-5a21-4f05-bc7d-af01f617b664", ctl_uuid = "ab5e0004-5a21-4f05-bc7d-af01f617b664" }
+deframer = { kind = "atvv_6b" }
+codec = { kind = "ima_adpcm", preferred_sample_rate = 16000 }
+mic_trigger = "push_to_talk"
+default_gain_db = 0.0
+
+[input]
+grab = true
+double_tap_ms = 280
+hold_ms = 400
+chord_window_ms = 80
+
+[[input.buttons]]
+id = "power"
+evdev = "KEY_POWER"
+
+[[input.buttons]]
+id = "voice"
+evdev = "KEY_SEARCH"
+
+[[input.buttons]]
+id = "up"
+evdev = "KEY_UP"
+
+[[input.buttons]]
+id = "down"
+evdev = "KEY_DOWN"
+
+[[input.buttons]]
+id = "left"
+evdev = "KEY_LEFT"
+
+[[input.buttons]]
+id = "right"
+evdev = "KEY_RIGHT"
+
+[[input.buttons]]
+id = "ok"
+evdev = "KEY_ENTER"
+
+[[input.buttons]]
+id = "back"
+evdev = "KEY_BACK"
+
+[[input.buttons]]
+id = "home"
+evdev = "KEY_HOMEPAGE"
+
+[[input.buttons]]
+id = "menu"
+evdev = "KEY_MENU"
+
+[[input.buttons]]
+id = "vol_up"
+evdev = "KEY_VOLUMEUP"
+
+[[input.buttons]]
+id = "vol_down"
+evdev = "KEY_VOLUMEDOWN"

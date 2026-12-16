@@ -25,7 +25,7 @@ steps {
   }
 
   ["registry-validate"] {
-    glob = List("registry/**/*.json", "i18n/**/*.json", "resources/**/entry.py", "resources/**/README.md")
+    glob = List("registry/**/*.json", "i18n/**/*.json", "resources/**/entry.py", "resources/**/profile.toml", "resources/**/layout.svg", "resources/**/README.md")
     check = "python3 scripts/validate_registry.py"
   }
 

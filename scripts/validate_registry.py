@@ -13,8 +13,11 @@ import hashlib
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
+
+import tomllib
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY_DIR = ROOT / "registry"
@@ -259,7 +262,117 @@ def validate_models() -> tuple[list[str], set[str]]:
     return errors, ids
 
 
-def validate_i18n(all_ids: set[str]) -> list[str]:
+def validate_remote_svg(svg_path: Path, button_ids: list[str], item_id: str) -> list[str]:
+    errors: list[str] = []
+    try:
+        root = ET.parse(svg_path).getroot()
+    except Exception as exc:
+        return [f"[{item_id}] Failed to parse SVG '{svg_path.relative_to(ROOT)}': {exc}"]
+
+    if not root.attrib.get("viewBox"):
+        errors.append(f"[{item_id}] layout.svg missing required 'viewBox' attribute")
+
+    forbidden_tags = {"script", "foreignObject", "text"}
+    svg_ids: set[str] = set()
+    for elem in root.iter():
+        local_tag = elem.tag.rsplit("}", 1)[-1]
+        if local_tag in forbidden_tags:
+            errors.append(f"[{item_id}] layout.svg contains forbidden <{local_tag}> element")
+        elem_id = elem.attrib.get("id")
+        if elem_id:
+            svg_ids.add(elem_id)
+
+    if "body" not in svg_ids:
+        errors.append(f"[{item_id}] layout.svg missing required id='body' element")
+
+    for btn_id in button_ids:
+        expected_id = f"btn-{btn_id}"
+        if expected_id not in svg_ids:
+            errors.append(f"[{item_id}] layout.svg missing element id='{expected_id}' for button '{btn_id}'")
+
+    return errors
+
+
+def validate_remotes() -> tuple[list[str], set[str], list[tuple[str, str]]]:
+    errors: list[str] = []
+    ids: set[str] = set()
+    button_refs: list[tuple[str, str]] = []
+    remotes_json = REGISTRY_DIR / "remotes.json"
+    if not remotes_json.is_file():
+        return errors, ids, button_refs
+
+    data = load_json(remotes_json)
+    for item in data.get("items", []):
+        item_id = item.get("id", "")
+        if not item_id:
+            errors.append("Found remote item without 'id'")
+            continue
+        if item_id in ids:
+            errors.append(f"Duplicate remote id: {item_id}")
+        ids.add(item_id)
+
+        tokens = item_id.split(".")
+        if len(tokens) < 3 or tokens[0] != "remote":
+            errors.append(f"[{item_id}] Invalid remote id format, expected 'remote.<vendor>.<name>'")
+            continue
+
+        if not item.get("short_id"):
+            errors.append(f"[{item_id}] Missing 'short_id'")
+
+        rel_path = Path(*tokens[1:])
+        profile_path = RESOURCES_DIR / "remotes" / rel_path / "profile.toml"
+        layout_path = RESOURCES_DIR / "remotes" / rel_path / "layout.svg"
+        readme_path = RESOURCES_DIR / "remotes" / rel_path / "README.md"
+
+        for label, fpath in (
+            ("profile.toml", profile_path),
+            ("layout.svg", layout_path),
+            ("README.md", readme_path),
+        ):
+            if not fpath.is_file():
+                errors.append(f"[{item_id}] Missing local {label}: {fpath.relative_to(ROOT)}")
+
+        errors.extend(validate_mirrors(item.get("profile_urls", []), f"{item_id}:profile_urls"))
+        errors.extend(validate_mirrors(item.get("layout_urls", []), f"{item_id}:layout_urls"))
+
+        for sha_field, fpath in (("profile_sha256", profile_path), ("layout_sha256", layout_path)):
+            declared = item.get(sha_field, "")
+            if not re.match(r"^[a-f0-9]{64}$", declared):
+                errors.append(f"[{item_id}] Invalid or missing '{sha_field}': '{declared}'")
+            elif fpath.is_file():
+                actual = hashlib.sha256(fpath.read_bytes()).hexdigest()
+                if actual != declared:
+                    errors.append(f"[{item_id}] {sha_field} mismatch: declared '{declared}', actual '{actual}'")
+
+        version = item.get("version", "")
+        if not re.match(r"^\d+\.\d+\.\d+$", version):
+            errors.append(f"[{item_id}] Invalid version format '{version}'")
+
+        remote_ver = item.get("vinput_remote_version", "")
+        if not re.match(r"^(>=|<=|>|<|=)?\s*\d+\.\d+\.\d+(\s*,\s*(>=|<=|>|<|=)?\s*\d+\.\d+\.\d+)?$", remote_ver):
+            errors.append(f"[{item_id}] Invalid vinput_remote_version '{remote_ver}'")
+
+        if profile_path.is_file():
+            try:
+                profile_data = tomllib.loads(profile_path.read_text(encoding="utf-8"))
+            except Exception as exc:
+                errors.append(f"[{item_id}] Failed to parse profile.toml: {exc}")
+                continue
+            if profile_data.get("schema_version") != 3:
+                errors.append(f"[{item_id}] profile.toml schema_version must be 3")
+            if profile_data.get("meta", {}).get("id") != item_id:
+                errors.append(f"[{item_id}] profile.toml meta.id does not match registry id")
+            buttons = profile_data.get("input", {}).get("buttons", [])
+            btn_ids = [b["id"] for b in buttons if isinstance(b, dict) and "id" in b]
+            for btn_id in btn_ids:
+                button_refs.append((item_id, btn_id))
+            if layout_path.is_file():
+                errors.extend(validate_remote_svg(layout_path, btn_ids, item_id))
+
+    return errors, ids, button_refs
+
+
+def validate_i18n(all_ids: set[str], remote_buttons: list[tuple[str, str]]) -> list[str]:
     errors = []
     en_path = I18N_DIR / "en_US.json"
     zh_path = I18N_DIR / "zh_CN.json"
@@ -280,6 +393,14 @@ def validate_i18n(all_ids: set[str]) -> list[str]:
             errors.append(f"[i18n] Missing '{title_key}' in {zh_path.name}")
         if desc_key not in zh:
             errors.append(f"[i18n] Missing '{desc_key}' in {zh_path.name}")
+
+    # Check that each remote button has either <remote_id>.button.<btn> or remote.button.<btn>
+    for remote_id, btn_id in remote_buttons:
+        device_key = f"{remote_id}.button.{btn_id}"
+        shared_key = f"remote.button.{btn_id}"
+        for lang_name, catalog in ((en_path.name, en), (zh_path.name, zh)):
+            if device_key not in catalog and shared_key not in catalog:
+                errors.append(f"[i18n] Missing button label '{device_key}' or '{shared_key}' in {lang_name}")
 
     # Check key parity between en_US and zh_CN
     en_keys = set(en.keys())
@@ -303,15 +424,17 @@ def main() -> int:
     trigger_errors, trigger_ids = validate_triggers()
     receiver_errors, receiver_ids = validate_receivers()
     model_errors, model_ids = validate_models()
+    remote_errors, remote_ids, remote_buttons = validate_remotes()
 
     all_errors.extend(provider_errors)
     all_errors.extend(adapter_errors)
     all_errors.extend(trigger_errors)
     all_errors.extend(receiver_errors)
     all_errors.extend(model_errors)
+    all_errors.extend(remote_errors)
 
-    all_ids = provider_ids | adapter_ids | trigger_ids | receiver_ids | model_ids
-    i18n_errors = validate_i18n(all_ids)
+    all_ids = provider_ids | adapter_ids | trigger_ids | receiver_ids | model_ids | remote_ids
+    i18n_errors = validate_i18n(all_ids, remote_buttons)
     all_errors.extend(i18n_errors)
 
     if all_errors:
@@ -322,8 +445,8 @@ def main() -> int:
 
     print(
         f"Validation passed: {len(provider_ids)} providers, {len(adapter_ids)} adapters, "
-        f"{len(trigger_ids)} triggers, {len(receiver_ids)} receivers, {len(model_ids)} models. "
-        "All files and i18n keys verified."
+        f"{len(trigger_ids)} triggers, {len(receiver_ids)} receivers, {len(model_ids)} models, "
+        f"{len(remote_ids)} remotes. All files and i18n keys verified."
     )
     return 0
 

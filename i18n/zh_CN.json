@@ -58,5 +58,22 @@
   "provider.assemblyai.batch.title": "AssemblyAI（非流式）",
   "provider.assemblyai.batch.description": "通过 AssemblyAI Dictation API 调用云端 ASR，直接返回整理后的文本。",
   "provider.xfyun.iat.streaming.title": "讯飞语音听写（流式版）",
-  "provider.xfyun.iat.streaming.description": "通过讯飞语音听写（流式版）v2 WebSocket 接口调用流式云端 ASR。"
+  "provider.xfyun.iat.streaming.description": "通过讯飞语音听写（流式版）v2 WebSocket 接口调用流式云端 ASR。",
+  "remote.button.power": "电源",
+  "remote.button.voice": "语音",
+  "remote.button.up": "上",
+  "remote.button.down": "下",
+  "remote.button.left": "左",
+  "remote.button.right": "右",
+  "remote.button.ok": "确认",
+  "remote.button.back": "返回",
+  "remote.button.home": "主页",
+  "remote.button.menu": "菜单",
+  "remote.button.vol_up": "音量 +",
+  "remote.button.vol_down": "音量 -",
+  "remote.button.tv": "TV / 信号源",
+  "remote.generic.atvv.title": "通用 ATVV 蓝牙语音遥控器",
+  "remote.generic.atvv.description": "兼容 Android TV Voice (BLE) 协议的通用语音遥控器配置。",
+  "remote.xiaomi.rc001_ms.title": "小米蓝牙语音遥控器 2（RC001-MS）",
+  "remote.xiaomi.rc001_ms.description": "小米蓝牙语音遥控器 2（RC001-MS，2717:32B8），基于 ATVV v1.0 16kHz IMA-ADPCM 协议。"
 }
