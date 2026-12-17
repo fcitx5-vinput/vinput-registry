@@ -85,11 +85,46 @@ gesture = "hold"
 action = { type = "mic", op = "push_to_talk" }
 
 [[input.bindings]]
-on = "voice"
-gesture = "double_tap"
-action = { type = "mic", op = "toggle_mute" }
+on = "up"
+gesture = "tap"
+action = { type = "key", keys = ["KEY_UP"] }
 
 [[input.bindings]]
-on = "home+right"
+on = "down"
 gesture = "tap"
-action = { type = "key", keys = ["KEY_LEFTALT", "KEY_TAB"] }
+action = { type = "key", keys = ["KEY_DOWN"] }
+
+[[input.bindings]]
+on = "left"
+gesture = "tap"
+action = { type = "key", keys = ["KEY_LEFT"] }
+
+[[input.bindings]]
+on = "right"
+gesture = "tap"
+action = { type = "key", keys = ["KEY_RIGHT"] }
+
+[[input.bindings]]
+on = "ok"
+gesture = "tap"
+action = { type = "key", keys = ["KEY_ENTER"] }
+
+[[input.bindings]]
+on = "back"
+gesture = "tap"
+action = { type = "key", keys = ["KEY_BACKSPACE"] }
+
+[[input.bindings]]
+on = "home"
+gesture = "tap"
+action = { type = "key", keys = ["KEY_ESC"] }
+
+[[input.bindings]]
+on = "vol_up"
+gesture = "tap"
+action = { type = "key", keys = ["KEY_VOLUMEUP"] }
+
+[[input.bindings]]
+on = "vol_down"
+gesture = "tap"
+action = { type = "key", keys = ["KEY_VOLUMEDOWN"] }
