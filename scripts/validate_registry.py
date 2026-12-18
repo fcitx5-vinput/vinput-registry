@@ -24,6 +24,9 @@ REGISTRY_DIR = ROOT / "registry"
 I18N_DIR = ROOT / "i18n"
 RESOURCES_DIR = ROOT / "resources"
 
+# First vremote release using this format. Patch releases can share a schema.
+REMOTE_SCHEMA_VERSION = "0.2.0"
+
 EXPECTED_MIRRORS = [
     "https://raw.githubusercontent.com/vinput-universe/vinput-registry/main/",
     "https://gh-proxy.com/https://raw.githubusercontent.com/vinput-universe/vinput-registry/main/",
@@ -348,9 +351,11 @@ def validate_remotes() -> tuple[list[str], set[str], list[tuple[str, str]]]:
         if not re.match(r"^\d+\.\d+\.\d+$", version):
             errors.append(f"[{item_id}] Invalid version format '{version}'")
 
-        remote_ver = item.get("vremote_version", "")
-        if not re.match(r"^(>=|<=|>|<|=)?\s*\d+\.\d+\.\d+(\s*,\s*(>=|<=|>|<|=)?\s*\d+\.\d+\.\d+)?$", remote_ver):
-            errors.append(f"[{item_id}] Invalid vremote_version '{remote_ver}'")
+        if "vremote_version" in item:
+            errors.append(f"[{item_id}] unexpected vremote_version, expected schema_version")
+        schema = item.get("schema_version")
+        if schema != REMOTE_SCHEMA_VERSION:
+            errors.append(f"[{item_id}] expected schema_version '{REMOTE_SCHEMA_VERSION}', got {schema!r}")
 
         if profile_path.is_file():
             try:
@@ -358,10 +363,24 @@ def validate_remotes() -> tuple[list[str], set[str], list[tuple[str, str]]]:
             except Exception as exc:
                 errors.append(f"[{item_id}] Failed to parse profile.toml: {exc}")
                 continue
-            if profile_data.get("schema_version") != 3:
-                errors.append(f"[{item_id}] profile.toml schema_version must be 3")
+            if profile_data.get("schema_version") != REMOTE_SCHEMA_VERSION:
+                errors.append(f"[{item_id}] profile.toml schema_version must be '{REMOTE_SCHEMA_VERSION}'")
             if profile_data.get("meta", {}).get("id") != item_id:
                 errors.append(f"[{item_id}] profile.toml meta.id does not match registry id")
+            audio = profile_data.get("audio", {})
+            if isinstance(audio, dict):
+                if "mic_trigger" in audio:
+                    errors.append(f"[{item_id}] deprecated 'audio.mic_trigger' found; use 'audio.interaction_model'")
+                interaction = audio.get("interaction_model", "auto")
+                if interaction not in {"auto", "on_request", "press_to_talk", "hold_to_talk"}:
+                    errors.append(f"[{item_id}] invalid audio.interaction_model '{interaction}'")
+            valid_mic_ops = {"hold_to_talk", "toggle_capture", "toggle_mute", "toggle_vinput_sync"}
+            for binding in profile_data.get("input", {}).get("bindings", []):
+                action = binding.get("action", {}) if isinstance(binding, dict) else {}
+                if isinstance(action, dict) and action.get("type") == "mic":
+                    op = action.get("op")
+                    if op not in valid_mic_ops:
+                        errors.append(f"[{item_id}] invalid mic action op '{op}'")
             buttons = profile_data.get("input", {}).get("buttons", [])
             btn_ids = [b["id"] for b in buttons if isinstance(b, dict) and "id" in b]
             for btn_id in btn_ids:

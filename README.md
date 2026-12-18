@@ -68,6 +68,12 @@ prefix and should be listed after the shared envs in `registry/providers.json`.
 - `providers.json`: cloud ASR provider scripts
 - `adapters.json`: managed local LLM adapter scripts
 
+## Remote profiles
+
+Each entry in `registry/remotes.json` and its `resources/remotes/<vendor>/<model>/profile.toml` must declare the same exact `schema_version` string, currently `"0.2.0"`. This is the vremote release that introduced the format. Keep it unchanged for software-only fixes. When the format changes, update `REMOTE_SCHEMA_VERSION` in the validator together with the vremote configuration schema and all remote profiles.
+
+Bump each changed resource's `version` independently and recompute `profile_sha256` after editing a profile. The top-level index version is independent of both.
+
 ## `vinput_model` Rules
 
 For local ASR models, `vinput_model` is runtime-facing metadata and should use

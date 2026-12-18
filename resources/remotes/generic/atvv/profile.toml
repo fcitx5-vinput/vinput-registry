@@ -1,4 +1,4 @@
-schema_version = 3
+schema_version = "0.2.0"
 
 [meta]
 id = "remote.generic.atvv"
@@ -12,9 +12,8 @@ service_uuid = "ab5e0001-5a21-4f05-bc7d-af01f617b664"
 
 [audio]
 transport = { kind = "atvv", tx_uuid = "ab5e0002-5a21-4f05-bc7d-af01f617b664", rx_uuid = "ab5e0003-5a21-4f05-bc7d-af01f617b664", ctl_uuid = "ab5e0004-5a21-4f05-bc7d-af01f617b664" }
-deframer = { kind = "atvv_6b" }
 codec = { kind = "ima_adpcm", preferred_sample_rate = 16000 }
-mic_trigger = "push_to_talk"
+interaction_model = "auto"
 default_gain_db = 0.0
 
 [input]

@@ -9,7 +9,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/vinput-universe/vinput-registry/main/resources/remotes/generic/atvv/profile.toml",
         "https://ghfast.top/https://raw.githubusercontent.com/vinput-universe/vinput-registry/main/resources/remotes/generic/atvv/profile.toml"
       ],
-      "profile_sha256": "0dce344eaf50434b74216d3acac95fe51ae80b2b537c416a51f40a8e3515a5a2",
+      "profile_sha256": "5944732d1f5183a4e96640774e56327cfebfa9cdf8cf48b37ab1db486403bf95",
       "layout_urls": [
         "https://raw.githubusercontent.com/vinput-universe/vinput-registry/main/resources/remotes/generic/atvv/layout.svg",
         "https://gh-proxy.com/https://raw.githubusercontent.com/vinput-universe/vinput-registry/main/resources/remotes/generic/atvv/layout.svg",
@@ -17,8 +17,8 @@
       ],
       "layout_sha256": "065d48398541b2d3a60094658691a43c8de874eede716e9612cef368d76569a1",
       "readme_url": "https://github.com/vinput-universe/vinput-registry/blob/main/resources/remotes/generic/atvv/README.md",
-      "version": "1.0.0",
-      "vremote_version": ">= 0.1.0"
+      "version": "1.1.0",
+      "schema_version": "0.2.0"
     },
     {
       "id": "remote.xiaomi.rc001_ms",
@@ -28,7 +28,7 @@
         "https://gh-proxy.com/https://raw.githubusercontent.com/vinput-universe/vinput-registry/main/resources/remotes/xiaomi/rc001_ms/profile.toml",
         "https://ghfast.top/https://raw.githubusercontent.com/vinput-universe/vinput-registry/main/resources/remotes/xiaomi/rc001_ms/profile.toml"
       ],
-      "profile_sha256": "859aa5bd535cb61183185bfd3410839438d03eb314538513605fb6f606e5b7c3",
+      "profile_sha256": "dc3f6a9268899bdc6bcfe0c3395b78fe89c8a2ffc2c6bd309384c5b803ff9d24",
       "layout_urls": [
         "https://raw.githubusercontent.com/vinput-universe/vinput-registry/main/resources/remotes/xiaomi/rc001_ms/layout.svg",
         "https://gh-proxy.com/https://raw.githubusercontent.com/vinput-universe/vinput-registry/main/resources/remotes/xiaomi/rc001_ms/layout.svg",
@@ -36,8 +36,8 @@
       ],
       "layout_sha256": "435ac31eecb09d6fd2c142b5a433e891d972cede77df39ffe9e7c25cc99e1292",
       "readme_url": "https://github.com/vinput-universe/vinput-registry/blob/main/resources/remotes/xiaomi/rc001_ms/README.md",
-      "version": "1.0.0",
-      "vremote_version": ">= 0.1.0"
+      "version": "1.1.0",
+      "schema_version": "0.2.0"
     }
   ]
 }
